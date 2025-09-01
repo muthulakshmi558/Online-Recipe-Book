@@ -13,3 +13,10 @@ __pycache__/
 *.pyc
 venv/
 *.env
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+media/
