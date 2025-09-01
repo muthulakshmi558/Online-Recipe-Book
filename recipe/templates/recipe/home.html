@@ -1,0 +1,52 @@
+{% extends 'recipe/Layout/base.html' %}
+{% block title %}Home - Online Recipe Book{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="bg-purple-600 text-white rounded-xl p-10 mb-8 shadow-lg">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to the Online Recipe Book</h1>
+    <p class="text-lg md:text-xl">Discover, share, and create your favorite recipes.</p>
+    <a href="{% url 'recipe-list' %}" 
+       class="inline-block mt-6 px-6 py-3 bg-white text-purple-600 font-semibold rounded-lg hover:bg-gray-100 transition">
+       Explore Recipes
+    </a>
+</div>
+
+<!-- Categories Section -->
+<div class="mb-8">
+    <h2 class="text-2xl font-bold mb-4">Categories</h2>
+    <div class="flex flex-wrap gap-4">
+        {% for category in categories %}
+            <a href="{% url 'recipe-list' %}?category={{ category.id }}" 
+               class="px-4 py-2 bg-purple-100 text-purple-800 rounded-lg hover:bg-purple-200 transition">
+               {{ category.name }}
+            </a>
+        {% empty %}
+            <p>No categories yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Latest Recipes Section -->
+<div>
+    <h2 class="text-2xl font-bold mb-4">Latest Recipes</h2>
+    <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
+        {% for recipe in latest_recipes %}
+        <div class="bg-white rounded-xl shadow hover:shadow-2xl transition overflow-hidden">
+            <a href="{% url 'recipe-detail' recipe.pk %}">
+                <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" 
+                     class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-gray-800">{{ recipe.title }}</h3>
+                    <p class="text-gray-600 truncate">{{ recipe.ingredients|slice:":100" }}...</p>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+            <p>No recipes found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

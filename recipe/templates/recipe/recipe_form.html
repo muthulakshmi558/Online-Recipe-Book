@@ -1,0 +1,14 @@
+{% extends 'recipe/Layout/base.html' %}
+{% block title %}Add / Edit Recipe{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">{% if form.instance.pk %}Edit{% else %}Add{% endif %} Recipe</h1>
+
+<form method="post" enctype="multipart/form-data" class="bg-white p-6 rounded-xl shadow space-y-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 transition">
+        {% if form.instance.pk %}Update{% else %}Add{% endif %}
+    </button>
+</form>
+{% endblock %}
