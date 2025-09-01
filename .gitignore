@@ -1,0 +1,6 @@
+# Ignore all images/media
+*.jpg
+*.png
+*.jpeg
+*.gif
+media/
