@@ -1,6 +1,15 @@
-# Ignore all images/media
+# Ignore media/images
+media/
 *.jpg
 *.png
 *.jpeg
 *.gif
-media/
+*.ico
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.pyc
+venv/
+*.env
